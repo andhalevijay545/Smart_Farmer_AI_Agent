@@ -570,13 +570,7 @@ Include:
 # ══════════════════════════════════════════════════════════════════
 #  Run Application
 # ══════════════════════════════════════════════════════════════════
-if __name__ == "__main__":
-    port = int(os.getenv("PORT", 5000))
-    debug = os.getenv("FLASK_ENV", "development") == "development"
-    print(f"\n{'='*60}")
-    print(f"  🌾 KisanMitra Smart Farming AI Agent")
-    print(f"  🚀 Server running at: http://localhost:{port}")
-    print(f"  📡 Powered by IBM Watsonx.ai (Granite)")
-    print(f"  🌱 Season: {get_current_season()}")
-    print(f"{'='*60}\n")
-    app.run(debug=debug, port=port, host="0.0.0.0")
+
+
+port = int(os.environ.get("PORT", 5000))
+app.run(host="0.0.0.0", port=port)

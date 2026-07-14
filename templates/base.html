@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}KisanMitra — Smart Farming AI{% endblock %}</title>
+  <meta name="description" content="AI-powered smart farming advisor for Indian farmers — crop planning, soil analysis, market prices and more." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar">
+  <div class="container-fluid px-3 px-lg-4">
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+      <div class="brand-icon">🌾</div>
+      <div>
+        <span class="brand-name">KisanMitra</span>
+        <small class="brand-tagline d-none d-sm-block">किसान मित्र — Smart Farming AI</small>
+      </div>
+    </a>
+
+    <!-- Controls right (mobile) -->
+    <div class="d-flex align-items-center gap-2 ms-auto d-lg-none">
+      <button class="btn btn-sm theme-toggle" id="themeToggleMobile" title="Toggle Dark Mode">
+        <i class="bi bi-moon-stars-fill" id="themeIconMobile"></i>
+      </button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">
+            <i class="bi bi-house-fill me-1"></i>Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if '/chat' in request.path %}active{% endif %}" href="/chat">
+            <i class="bi bi-chat-dots-fill me-1"></i>AI Chat
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if '/planner' in request.path %}active{% endif %}" href="/planner">
+            <i class="bi bi-calendar2-check-fill me-1"></i>Crop Planner
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if '/fertilizer' in request.path %}active{% endif %}" href="/fertilizer">
+            <i class="bi bi-droplet-fill me-1"></i>Fertilizer Calc
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if '/agribusiness' in request.path %}active{% endif %}" href="/agribusiness">
+            <i class="bi bi-shop me-1"></i>Agri-Business
+          </a>
+        </li>
+        <li class="nav-item d-none d-lg-block ms-2">
+          <button class="btn btn-sm theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Main Content ────────────────────────────────────────────── -->
+<main id="mainContent">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer class="site-footer mt-auto">
+  <div class="container py-4">
+    <div class="row g-3 align-items-center">
+      <div class="col-md-4 text-center text-md-start">
+        <span class="fw-semibold">🌾 KisanMitra</span>
+        <small class="d-block text-muted">किसान मित्र — Smart Farming AI</small>
+      </div>
+      <div class="col-md-4 text-center">
+        <small class="text-muted">Powered by <strong>IBM Watsonx.ai</strong> · Granite Model</small>
+      </div>
+      <div class="col-md-4 text-center text-md-end">
+        <small class="text-muted">Jai Kisan 🙏 · Khushaal Kisan</small>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick Chat FAB -->
+<a href="/chat" class="chat-fab d-lg-none" title="Open AI Chat">
+  <i class="bi bi-chat-dots-fill"></i>
+</a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Main JS -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

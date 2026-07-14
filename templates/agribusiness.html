@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+{% block title %}Agri-Business Hub — KisanMitra{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Page Header -->
+  <div class="page-header text-center mb-5">
+    <div class="page-icon">🏢</div>
+    <h1 class="page-title">Agri-Business Hub</h1>
+    <p class="page-subtitle">Explore business opportunities, government support &amp; income diversification for farmers</p>
+  </div>
+
+  <!-- ── Business Category Cards ─────────────────────────────── -->
+  <div class="section-header mb-4">
+    <h4>Select a Business Category for AI Guidance</h4>
+    <p class="text-muted">Click any card to get a detailed AI-generated business guide</p>
+  </div>
+
+  <div class="row g-4 mb-5" id="bizCategoryGrid">
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Farmer Producer Organization (FPO)" data-query="How to form and benefit from an FPO in India">
+        <div class="biz-icon">🤝</div>
+        <div class="biz-title">FPO / FPC</div>
+        <div class="biz-desc">Farmer Producer Organization — collective power</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Organic Farming &amp; Certification" data-query="How to get organic certification and sell premium organic produce in India">
+        <div class="biz-icon">🌿</div>
+        <div class="biz-title">Organic Farming</div>
+        <div class="biz-desc">Certification, premium pricing &amp; export</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Agri Food Processing Unit" data-query="How to set up food processing unit for farmers in India with PMFME scheme">
+        <div class="biz-icon">🏭</div>
+        <div class="biz-title">Food Processing</div>
+        <div class="biz-desc">Value addition — pickles, flour, spices</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Dairy Farming &amp; Milk Production" data-query="Start a profitable dairy farming business in India with NABARD support">
+        <div class="biz-icon">🐄</div>
+        <div class="biz-title">Dairy Farming</div>
+        <div class="biz-desc">Milk, ghee, paneer production</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Poultry Farming" data-query="Start a poultry farm in India — broiler and layer chicken business guide">
+        <div class="biz-icon">🐔</div>
+        <div class="biz-title">Poultry Farming</div>
+        <div class="biz-desc">Egg &amp; broiler production business</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Agricultural Export &amp; APEDA Registration" data-query="How Indian farmers can export agri products through APEDA">
+        <div class="biz-icon">✈️</div>
+        <div class="biz-title">Agri Exports</div>
+        <div class="biz-desc">APEDA registration &amp; export markets</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Vermicompost &amp; Bio-Fertilizer Production" data-query="Start a vermicompost and bio-fertilizer production unit for profit in India">
+        <div class="biz-icon">🪱</div>
+        <div class="biz-title">Vermicompost</div>
+        <div class="biz-desc">Organic fertilizer production &amp; sale</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Beekeeping &amp; Honey Production" data-query="Start beekeeping and honey production business in India with KVIC support">
+        <div class="biz-icon">🍯</div>
+        <div class="biz-title">Beekeeping</div>
+        <div class="biz-desc">Honey, wax &amp; pollination services</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Mushroom Cultivation" data-query="Start mushroom cultivation business in India — oyster, button mushroom">
+        <div class="biz-icon">🍄</div>
+        <div class="biz-title">Mushroom Farming</div>
+        <div class="biz-desc">High value, low land, quick returns</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Agri-Tourism &amp; Farm Stay" data-query="Start agri-tourism and farm stay business in India">
+        <div class="biz-icon">🏡</div>
+        <div class="biz-title">Agri-Tourism</div>
+        <div class="biz-desc">Farm stays, nature tourism &amp; experiences</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Custom Hiring Centre for Farm Equipment" data-query="Set up Custom Hiring Centre for tractors and farm equipment in India with subsidy">
+        <div class="biz-icon">🚜</div>
+        <div class="biz-title">Custom Hiring</div>
+        <div class="biz-desc">Tractor, harvester &amp; machinery rental</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Cold Storage &amp; Warehousing" data-query="Build cold storage and warehousing business in India for farmers">
+        <div class="biz-icon">🧊</div>
+        <div class="biz-title">Cold Storage</div>
+        <div class="biz-desc">Post-harvest storage &amp; reduce wastage</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Floriculture &amp; Flower Farming" data-query="Start flower farming and floriculture business in India for export">
+        <div class="biz-icon">🌸</div>
+        <div class="biz-title">Floriculture</div>
+        <div class="biz-desc">Rose, marigold &amp; exotic flower export</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Medicinal and Herbal Plant Cultivation" data-query="Grow and sell medicinal herbs and herbal plants profitably in India">
+        <div class="biz-icon">🌿</div>
+        <div class="biz-title">Herbal Farming</div>
+        <div class="biz-desc">Ashwagandha, Aloe vera, Tulsi, Neem</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="eNAM and Online Market Selling" data-query="How to register and sell on eNAM online agricultural marketplace in India">
+        <div class="biz-icon">📱</div>
+        <div class="biz-title">eNAM Online Selling</div>
+        <div class="biz-desc">Sell directly on national market platform</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="biz-card" data-category="Aquaculture and Fish Farming" data-query="Start fish farming and aquaculture business in India with PM Matsya Sampada">
+        <div class="biz-icon">🐟</div>
+        <div class="biz-title">Fish Farming</div>
+        <div class="biz-desc">PM Matsya Sampada Yojana support</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Custom Query ──────────────────────────────────────────── -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-8">
+      <div class="custom-query-card">
+        <h5 class="mb-3"><i class="bi bi-search me-2"></i>Ask About Any Agri-Business</h5>
+        <div class="d-flex gap-2">
+          <input type="text" id="bizQuery" class="form-control"
+            placeholder="e.g. How to start a spice processing unit in Madhya Pradesh?" />
+          <button class="btn btn-primary-custom px-4" onclick="customBizQuery()">
+            <i class="bi bi-stars me-1"></i>Ask AI
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Business Guide Output ─────────────────────────────────── -->
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="result-card d-none" id="bizResultCard">
+        <div class="loading-state d-none" id="bizLoading">
+          <div class="loading-animation"><div class="loading-ring"></div></div>
+          <p class="mt-3 text-muted">Generating business guide...</p>
+        </div>
+        <div class="plan-result d-none" id="bizResult">
+          <div class="result-header">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h5 class="mb-1" id="bizResultTitle">Business Guide</h5>
+                <small class="text-muted">Powered by IBM Granite AI · KisanMitra</small>
+              </div>
+              <button class="btn btn-sm btn-ghost" onclick="copyBiz()" title="Copy">
+                <i class="bi bi-copy"></i>
+              </button>
+            </div>
+          </div>
+          <div class="result-body markdown-output" id="bizOutput"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Key Institutions ──────────────────────────────────────── -->
+  <div class="row mt-5">
+    <div class="col-12">
+      <h4 class="mb-4">Key Institutions &amp; Resources</h4>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+      <div class="institution-card">
+        <div class="inst-logo">🏦</div>
+        <div class="inst-name">NABARD</div>
+        <div class="inst-desc">Agricultural finance &amp; rural development</div>
+        <a href="https://www.nabard.org" target="_blank" class="inst-link">nabard.org →</a>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+      <div class="institution-card">
+        <div class="inst-logo">📦</div>
+        <div class="inst-name">APEDA</div>
+        <div class="inst-desc">Agricultural &amp; processed food exports</div>
+        <a href="https://apeda.gov.in" target="_blank" class="inst-link">apeda.gov.in →</a>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+      <div class="institution-card">
+        <div class="inst-logo">🌾</div>
+        <div class="inst-name">eNAM</div>
+        <div class="inst-desc">National agriculture market — online mandi</div>
+        <a href="https://enam.gov.in" target="_blank" class="inst-link">enam.gov.in →</a>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+      <div class="institution-card">
+        <div class="inst-logo">🧪</div>
+        <div class="inst-name">ICAR</div>
+        <div class="inst-desc">Research, varieties &amp; technology transfer</div>
+        <a href="https://icar.org.in" target="_blank" class="inst-link">icar.org.in →</a>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+      <div class="institution-card">
+        <div class="inst-logo">🏛️</div>
+        <div class="inst-name">Agri. Ministry</div>
+        <div class="inst-desc">Schemes, policies &amp; PM-KISAN portal</div>
+        <a href="https://agricoop.gov.in" target="_blank" class="inst-link">agricoop.gov.in →</a>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+      <div class="institution-card">
+        <div class="inst-logo">🌊</div>
+        <div class="inst-name">NDDB</div>
+        <div class="inst-desc">National Dairy Development Board</div>
+        <a href="https://www.nddb.coop" target="_blank" class="inst-link">nddb.coop →</a>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+      <div class="institution-card">
+        <div class="inst-logo">📊</div>
+        <div class="inst-name">Agmarknet</div>
+        <div class="inst-desc">Live commodity prices from mandis</div>
+        <a href="https://agmarknet.gov.in" target="_blank" class="inst-link">agmarknet.gov.in →</a>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+      <div class="institution-card">
+        <div class="inst-logo">🎓</div>
+        <div class="inst-name">KVK Network</div>
+        <div class="inst-desc">Local Krishi Vigyan Kendra training</div>
+        <a href="https://kvk.icar.gov.in" target="_blank" class="inst-link">kvk.icar.gov.in →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/agribusiness.js') }}"></script>
+{% endblock %}

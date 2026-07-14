@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block title %}Fertilizer Calculator — KisanMitra{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Page Header -->
+  <div class="page-header text-center mb-5">
+    <div class="page-icon">🧪</div>
+    <h1 class="page-title">Fertilizer Calculator</h1>
+    <p class="page-subtitle">AI-powered NPK recommendations, organic alternatives &amp; application schedules</p>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- ── Form ────────────────────────────────────────────────── -->
+    <div class="col-lg-5">
+      <div class="form-card">
+        <h4 class="form-card-title"><i class="bi bi-droplet-half me-2"></i>Crop &amp; Soil Details</h4>
+
+        <form id="fertForm">
+          <!-- Crop -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Crop (फसल)</label>
+            <select class="form-select" id="fCrop" required>
+              <option value="">Select crop</option>
+              <optgroup label="Cereals (अनाज)">
+                <option>Rice / Paddy (धान)</option>
+                <option>Wheat (गेहूं)</option>
+                <option>Maize / Corn (मक्का)</option>
+                <option>Jowar / Sorghum</option>
+                <option>Bajra / Pearl Millet</option>
+              </optgroup>
+              <optgroup label="Pulses (दालें)">
+                <option>Chickpea / Gram (चना)</option>
+                <option>Pigeon Pea / Tur (अरहर)</option>
+                <option>Moong / Green Gram (मूंग)</option>
+                <option>Urad / Black Gram (उड़द)</option>
+              </optgroup>
+              <optgroup label="Cash Crops">
+                <option>Cotton (कपास)</option>
+                <option>Sugarcane (गन्ना)</option>
+                <option>Groundnut (मूंगफली)</option>
+                <option>Soybean (सोयाबीन)</option>
+                <option>Sunflower (सूरजमुखी)</option>
+              </optgroup>
+              <optgroup label="Vegetables (सब्जियाँ)">
+                <option>Tomato (टमाटर)</option>
+                <option>Potato (आलू)</option>
+                <option>Onion (प्याज)</option>
+                <option>Cabbage / Cauliflower (पत्तागोभी)</option>
+                <option>Brinjal (बैंगन)</option>
+                <option>Okra / Bhindi</option>
+                <option>Capsicum</option>
+              </optgroup>
+              <optgroup label="Fruits (फल)">
+                <option>Mango (आम)</option>
+                <option>Banana (केला)</option>
+                <option>Papaya (पपीता)</option>
+                <option>Pomegranate (अनार)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Custom crop -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Or enter custom crop name</label>
+            <input type="text" class="form-control" id="fCropCustom"
+              placeholder="e.g. Turmeric, Amla, Guava..." />
+          </div>
+
+          <!-- Area -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Area (क्षेत्रफल)</label>
+            <div class="input-group">
+              <input type="number" class="form-control" id="fArea" value="1" min="0.1" max="100" step="0.1" />
+              <select class="form-select" id="fAreaUnit" style="max-width:120px">
+                <option value="acres">Acres</option>
+                <option value="hectares">Hectares</option>
+                <option value="bigha">Bigha</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Soil Type -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Soil Type</label>
+            <select class="form-select" id="fSoil">
+              <option value="Alluvial">Alluvial (जलोढ़)</option>
+              <option value="Black / Regur">Black / Regur (काली)</option>
+              <option value="Red">Red (लाल)</option>
+              <option value="Laterite">Laterite (लैटेराइट)</option>
+              <option value="Sandy / Arid">Sandy / Arid (रेतीली)</option>
+            </select>
+          </div>
+
+          <!-- Growth Stage -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Growth Stage (अवस्था)</label>
+            <select class="form-select" id="fStage">
+              <option value="pre-sowing / land preparation">Pre-sowing / Land Preparation</option>
+              <option value="sowing / planting">Sowing / Planting</option>
+              <option value="vegetative growth (30-45 days)">Vegetative Growth (30–45 days)</option>
+              <option value="flowering / reproductive stage">Flowering / Reproductive</option>
+              <option value="fruiting / grain filling">Fruiting / Grain Filling</option>
+              <option value="full season plan">Full Season Plan</option>
+            </select>
+          </div>
+
+          <!-- Organic preference -->
+          <div class="mb-4">
+            <div class="form-check form-switch fs-6">
+              <input class="form-check-input" type="checkbox" id="fOrganic" role="switch" />
+              <label class="form-check-label fw-semibold" for="fOrganic">
+                🌿 Prefer Organic / Bio-Fertilizers
+              </label>
+            </div>
+            <small class="text-muted">Will include FYM, Vermicompost, biofertilizer options</small>
+          </div>
+
+          <button type="submit" class="btn btn-primary-custom w-100 btn-lg">
+            <i class="bi bi-calculator me-2"></i>Calculate Fertilizer Dose
+          </button>
+        </form>
+
+        <!-- NPK Quick Reference -->
+        <div class="quick-ref mt-4">
+          <div class="quick-ref-title">NPK Quick Reference</div>
+          <div class="npk-legend">
+            <div class="npk-item n">N — Nitrogen<br><small>Leaf growth (हरियाली)</small></div>
+            <div class="npk-item p">P — Phosphorus<br><small>Root &amp; flower (जड़ें)</small></div>
+            <div class="npk-item k">K — Potassium<br><small>Fruit quality (फल)</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Result ───────────────────────────────────────────────── -->
+    <div class="col-lg-7">
+      <div class="result-card" id="fertResultCard">
+
+        <div class="empty-state" id="fertEmptyState">
+          <div class="empty-icon">🧪</div>
+          <h5>Fertilizer Recommendation Will Appear Here</h5>
+          <p class="text-muted">Select your crop and soil details, then click Calculate</p>
+          <div class="sample-plan">
+            <div class="sample-label">Your result will include:</div>
+            <div class="d-flex flex-wrap gap-2 justify-content-center mt-2">
+              <span class="tag">N-P-K kg/acre</span>
+              <span class="tag">Urea / DAP / MOP</span>
+              <span class="tag">Split Dose Schedule</span>
+              <span class="tag">Micro-Nutrients</span>
+              <span class="tag">Organic Options</span>
+              <span class="tag">Cost Estimate</span>
+              <span class="tag">Safety Warnings</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="loading-state d-none" id="fertLoading">
+          <div class="loading-animation"><div class="loading-ring"></div></div>
+          <p class="mt-3 text-muted">Calculating optimal fertilizer schedule...</p>
+        </div>
+
+        <div class="plan-result d-none" id="fertResult">
+          <div class="result-header">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h5 class="mb-1">Fertilizer Schedule</h5>
+                <small class="text-muted" id="fertMeta">Generated by IBM Granite AI</small>
+              </div>
+              <button class="btn btn-sm btn-ghost" onclick="copyFert()" title="Copy">
+                <i class="bi bi-copy"></i>
+              </button>
+            </div>
+          </div>
+          <div class="result-body markdown-output" id="fertOutput"></div>
+        </div>
+      </div>
+
+      <!-- ── Common Fertilizers Reference ───────────────────────── -->
+      <div class="ref-table-card mt-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-table me-2"></i>Common Fertilizers Quick Reference</h6>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Fertilizer</th>
+                <th>N%</th>
+                <th>P%</th>
+                <th>K%</th>
+                <th>Approx Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Urea (यूरिया)</td><td>46</td><td>—</td><td>—</td><td>₹266/bag (45kg)</td></tr>
+              <tr><td>DAP (डी.ए.पी.)</td><td>18</td><td>46</td><td>—</td><td>₹1,350/bag (50kg)</td></tr>
+              <tr><td>MOP (पोटाश)</td><td>—</td><td>—</td><td>60</td><td>₹1,700/bag (50kg)</td></tr>
+              <tr><td>SSP (एस.एस.पी.)</td><td>—</td><td>16</td><td>—</td><td>₹375/bag (50kg)</td></tr>
+              <tr><td>NPK 12:32:16</td><td>12</td><td>32</td><td>16</td><td>₹1,500/bag</td></tr>
+              <tr><td>Vermicompost</td><td>1.5</td><td>1</td><td>0.5</td><td>₹8–12/kg</td></tr>
+              <tr><td>FYM (गोबर खाद)</td><td>0.5</td><td>0.25</td><td>0.5</td><td>₹1–3/kg</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <small class="text-muted">* Prices are indicative; check local dealer for current rates</small>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/fertilizer.js') }}"></script>
+{% endblock %}

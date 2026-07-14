@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+{% block title %}KisanMitra — Smart Farming AI Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero Section ─────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="hero-bg-pattern"></div>
+  <div class="container py-5">
+    <div class="row align-items-center g-4 py-3">
+      <div class="col-lg-7">
+        <div class="hero-badge mb-3 animate-in">
+          <i class="bi bi-cpu-fill me-2"></i>Powered by IBM Watsonx.ai · Granite
+        </div>
+        <h1 class="hero-title animate-in delay-1">
+          Smart Farming<br>
+          <span class="gradient-text">किसान मित्र</span>
+        </h1>
+        <p class="hero-subtitle animate-in delay-2">
+          AI-powered agricultural advisor for Indian farmers. Get real-time crop advice,
+          soil analysis, market prices, and personalized farming plans — in your language.
+        </p>
+        <div class="d-flex flex-wrap gap-3 animate-in delay-3">
+          <a href="/chat" class="btn btn-primary-custom btn-lg">
+            <i class="bi bi-chat-dots-fill me-2"></i>Chat with KisanMitra
+          </a>
+          <a href="/planner" class="btn btn-outline-custom btn-lg">
+            <i class="bi bi-calendar2-check me-2"></i>Plan My Crop
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center animate-in delay-2">
+        <div class="hero-illustration">
+          <div class="farm-icon-grid">
+            <div class="farm-icon-item">🌾</div>
+            <div class="farm-icon-item">☁️</div>
+            <div class="farm-icon-item">🌱</div>
+            <div class="farm-icon-item">💧</div>
+            <div class="farm-icon-item">🤖</div>
+            <div class="farm-icon-item">📊</div>
+            <div class="farm-icon-item">🌿</div>
+            <div class="farm-icon-item">🏡</div>
+            <div class="farm-icon-item">🌞</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Live Stats Bar ───────────────────────────────────────── -->
+<section class="stats-bar py-3">
+  <div class="container">
+    <div class="row g-2 text-center" id="statsBar">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-icon">🌡️</div>
+          <div class="stat-label">Temperature</div>
+          <div class="stat-value" id="statTemp">--°C</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-icon">💧</div>
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="statHumid">--%</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-icon">🌧️</div>
+          <div class="stat-label">Rainfall</div>
+          <div class="stat-value" id="statRain">-- mm</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-icon">🌾</div>
+          <div class="stat-label">Current Season</div>
+          <div class="stat-value" id="statSeason" style="font-size:0.8rem;">Loading...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Feature Cards ────────────────────────────────────────── -->
+<section class="py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="section-title">Everything You Need to Farm Smart</h2>
+      <p class="section-subtitle">Comprehensive tools designed for Indian farmers</p>
+    </div>
+    <div class="row g-4">
+
+      <!-- AI Chat -->
+      <div class="col-sm-6 col-lg-4">
+        <a href="/chat" class="feature-card-link">
+          <div class="feature-card animate-card">
+            <div class="feature-icon" style="background: var(--green-gradient)">
+              <i class="bi bi-robot"></i>
+            </div>
+            <h3 class="feature-title">AI Chat Advisor</h3>
+            <p class="feature-desc">
+              Ask any farming question in Hindi or English. Get instant personalized advice
+              powered by IBM Granite AI.
+            </p>
+            <div class="feature-tags">
+              <span class="tag">Hindi Support</span>
+              <span class="tag">Real-time</span>
+              <span class="tag">Personalized</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Crop Planner -->
+      <div class="col-sm-6 col-lg-4">
+        <a href="/planner" class="feature-card-link">
+          <div class="feature-card animate-card delay-1">
+            <div class="feature-icon" style="background: var(--blue-gradient)">
+              <i class="bi bi-calendar2-range"></i>
+            </div>
+            <h3 class="feature-title">Crop Planner</h3>
+            <p class="feature-desc">
+              Get AI-generated seasonal crop plans based on your state, soil type, land size,
+              and budget — with full cost estimates.
+            </p>
+            <div class="feature-tags">
+              <span class="tag">Kharif / Rabi</span>
+              <span class="tag">Soil-based</span>
+              <span class="tag">Income Est.</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Fertilizer Calc -->
+      <div class="col-sm-6 col-lg-4">
+        <a href="/fertilizer" class="feature-card-link">
+          <div class="feature-card animate-card delay-2">
+            <div class="feature-icon" style="background: var(--orange-gradient)">
+              <i class="bi bi-droplet-half"></i>
+            </div>
+            <h3 class="feature-title">Fertilizer Calculator</h3>
+            <p class="feature-desc">
+              Calculate exact NPK ratios, fertilizer quantities, application schedule,
+              and organic alternatives for any crop.
+            </p>
+            <div class="feature-tags">
+              <span class="tag">NPK Ratios</span>
+              <span class="tag">Organic</span>
+              <span class="tag">Cost Estimate</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Market Prices -->
+      <div class="col-sm-6 col-lg-4">
+        <a href="/chat?q=mandi+prices+today" class="feature-card-link">
+          <div class="feature-card animate-card delay-1">
+            <div class="feature-icon" style="background: var(--purple-gradient)">
+              <i class="bi bi-graph-up-arrow"></i>
+            </div>
+            <h3 class="feature-title">Mandi Prices</h3>
+            <p class="feature-desc">
+              Get indicative market prices and selling advice. Know the right time and 
+              place to sell your produce for maximum profit.
+            </p>
+            <div class="feature-tags">
+              <span class="tag">eNAM Ready</span>
+              <span class="tag">Agmarknet</span>
+              <span class="tag">Sell Smart</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Agri Business -->
+      <div class="col-sm-6 col-lg-4">
+        <a href="/agribusiness" class="feature-card-link">
+          <div class="feature-card animate-card delay-2">
+            <div class="feature-icon" style="background: var(--teal-gradient)">
+              <i class="bi bi-building-check"></i>
+            </div>
+            <h3 class="feature-title">Agri-Business Hub</h3>
+            <p class="feature-desc">
+              Explore business opportunities — FPOs, food processing, agri-exports, 
+              organic certification, dairy, poultry, and more.
+            </p>
+            <div class="feature-tags">
+              <span class="tag">FPO</span>
+              <span class="tag">NABARD</span>
+              <span class="tag">Exports</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Govt Schemes -->
+      <div class="col-sm-6 col-lg-4">
+        <a href="/chat?q=government+schemes+for+farmers" class="feature-card-link">
+          <div class="feature-card animate-card delay-3">
+            <div class="feature-icon" style="background: var(--red-gradient)">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h3 class="feature-title">Government Schemes</h3>
+            <p class="feature-desc">
+              PM-KISAN, PMFBY, Kisan Credit Card, Soil Health Card, MIDH — 
+              find the right scheme and get application guidance.
+            </p>
+            <div class="feature-tags">
+              <span class="tag">PM-KISAN</span>
+              <span class="tag">PMFBY</span>
+              <span class="tag">KCC</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Quick Ask Section ────────────────────────────────────── -->
+<section class="quick-ask-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="quick-ask-card">
+          <h3 class="text-center mb-2">Ask KisanMitra Anything 🌾</h3>
+          <p class="text-center text-muted mb-4">Type in Hindi or English</p>
+          <div class="d-flex gap-2">
+            <input type="text" id="quickAskInput" class="form-control form-control-lg"
+              placeholder="e.g. Wheat crop ke liye fertilizer kitna chahiye?" />
+            <button class="btn btn-primary-custom btn-lg px-4" onclick="quickAsk()">
+              <i class="bi bi-send-fill"></i>
+            </button>
+          </div>
+          <div id="quickAskResult" class="mt-3 d-none">
+            <div class="ai-response-box"></div>
+          </div>
+          <!-- Suggestion chips -->
+          <div class="suggestion-chips mt-3">
+            <button class="chip" onclick="setQuickAsk('Best crop for black soil Maharashtra')">🌱 Black soil crop?</button>
+            <button class="chip" onclick="setQuickAsk('Tomato mandi price today')">📊 Tomato mandi bhav?</button>
+            <button class="chip" onclick="setQuickAsk('PM-KISAN scheme details')">💰 PM-KISAN kya hai?</button>
+            <button class="chip" onclick="setQuickAsk('Organic farming kaise shuru kare')">🌿 Organic farming?</button>
+            <button class="chip" onclick="setQuickAsk('Drip irrigation subsidy')">💧 Drip subsidy?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Daily Tip ────────────────────────────────────────────── -->
+<section class="py-4">
+  <div class="container">
+    <div class="tip-banner" id="dailyTip">
+      <div class="tip-icon">💡</div>
+      <div class="tip-text">Loading today's farming tip...</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── India Farming Zones ───────────────────────────────────── -->
+<section class="py-5 bg-surface">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="section-title">Covering All of India</h2>
+      <p class="section-subtitle">Localized advice for every climate zone and soil type</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="zone-card text-center p-3">
+          <div class="zone-emoji">🌧️</div>
+          <div class="zone-name">Tropical</div>
+          <small class="text-muted">Kerala, TN, Assam</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="zone-card text-center p-3">
+          <div class="zone-emoji">☀️</div>
+          <div class="zone-name">Semi-Arid</div>
+          <small class="text-muted">MH, KA, TG</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="zone-card text-center p-3">
+          <div class="zone-emoji">🏜️</div>
+          <div class="zone-name">Arid</div>
+          <small class="text-muted">Rajasthan, GJ</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="zone-card text-center p-3">
+          <div class="zone-emoji">🌾</div>
+          <div class="zone-name">Sub-Humid</div>
+          <small class="text-muted">UP, Bihar, MP</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="zone-card text-center p-3">
+          <div class="zone-emoji">⛰️</div>
+          <div class="zone-name">Hilly</div>
+          <small class="text-muted">UK, HP, NE</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="zone-card text-center p-3">
+          <div class="zone-emoji">🌊</div>
+          <div class="zone-name">Coastal</div>
+          <small class="text-muted">Odisha, AP, Goa</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
